@@ -415,4 +415,57 @@ jQuery(function($){
 		).promise();
 	});
 
+	QUnit.module( 'Column name filters' );
+
+	QUnit.test( 'Filter by column name with an ignored header row', function( assert ) {
+		var ready = $.Deferred(),
+			$table = $( '<table><thead>' +
+				'<tr class="tablesorter-ignoreRow"><th colspan="2">Inventory</th></tr>' +
+				'<tr><th>Animals</th><th>Notes</th></tr>' +
+				'</thead><tbody>' +
+				'<tr><td>Lion</td><td>Open</td></tr>' +
+				'<tr><td>Ox</td><td>Lion habitat</td></tr>' +
+				'</tbody></table>' ).appendTo( '#qunit-fixture' );
+
+		$table.one( 'filterInit', function() {
+			ready.resolve();
+		}).tablesorter({ widgets: [ 'filter' ] });
+
+		return ready.then( function() {
+			$.tablesorter.setFilters( $table[0], [ '', '', 'animals:lion' ] );
+			assert.strictEqual(
+				$table.find( 'tbody tr:not(.filtered) td:first-child' ).text(),
+				'Lion',
+				'Only rows matching the Animals column are shown'
+			);
+		});
+	});
+
+	QUnit.test( 'Filter by column name with numeric spanning cells', function( assert ) {
+		var ready = $.Deferred(),
+			$fixture = $( '#qunit-fixture' ),
+			$search = $( '<input type="search" data-column="all">' ).appendTo( $fixture ),
+			$table = $( '<table><thead><tr><th>Animals</th><th>Count</th><th>Capacity</th></tr></thead>' +
+				'<tbody>' +
+				'<tr><td>Lion</td><td colspan="2">12</td></tr>' +
+				'<tr><td>Ox</td><td colspan="2">24</td></tr>' +
+				'</tbody></table>' ).appendTo( $fixture );
+
+		$table.one( 'filterInit', function() {
+			ready.resolve();
+		}).tablesorter({
+			widgets: [ 'filter' ],
+			widgetOptions: { filter_external: $search }
+		});
+
+		return ready.then( function() {
+			$.tablesorter.setFilters( $table[0], [ '', '', '', 'animals:lion' ] );
+			assert.strictEqual(
+				$table.find( 'tbody tr:not(.filtered) td:first-child' ).text(),
+				'Lion',
+				'Numeric spanning cells can be searched'
+			);
+		});
+	});
+
 });
