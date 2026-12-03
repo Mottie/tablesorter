@@ -6624,7 +6624,12 @@ $('.tablesorter')[0].config.cache[0].normalized[0];
 						<tr><th><code>sorter: &quot;isoDate&quot;</code></th><td>Sort by ISO date (YYYY-MM-DD or YYYY/MM/DD; these formats can be followed by a time).</td></tr>
 						<tr><th><code>sorter: &quot;percent&quot;</code></th><td>Sort by percent.</td></tr>
 						<tr><th><code>sorter: &quot;usLongDate&quot;</code></th><td>Sort by date (U.S. Standard, e.g. Jan 18, 2001 9:12 AM or 18 Jan 2001 9:12 AM (new in v2.7.4)).</td></tr>
-						<tr><th><code>sorter: &quot;shortDate&quot;</code></th><td>Sort by a shortened date (see <a href="#dateformat"><code>dateFormat</code></a>; these formats can also be followed by a time).</td></tr>
+						<tr><th><code>sorter: &quot;shortDate&quot;</code></th><td>
+							Sort by a shortened date (see <a href="#dateformat"><code>dateFormat</code></a>).
+							The <a href="example-option-date-format.html">date format demo</a> includes times such as <code>11/1/2011 12:34 AM</code>.
+							The parser normalizes separators before passing the value to the browser's <code>Date</code> constructor.
+							Use a <a href="example-parsers.html">custom parser</a> for ISO timestamps with a <code>T</code> separator or times with fractional seconds or a negative UTC offset.
+						</td></tr>
 						<tr><th><code>sorter: &quot;time&quot;</code></th><td>Sort by time (23:59 or 12:59 pm).</td></tr>
 						<tr><th><code>sorter: &quot;metadata&quot;</code></th><td>Sort by the sorter value in the metadata - requires the metadata plugin.</td></tr>
 					</tbody></table>
