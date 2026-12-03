@@ -1199,8 +1199,9 @@
 						if ( data.parsed[ i ] ) {
 							txt = data.cacheArray[ i ];
 						} else {
-							txt = data.rawArray[ i ];
-							txt = $.trim( wo.filter_ignoreCase ? txt.toLowerCase() : txt );
+							// A spanning cell can leave a number in the raw cache.
+							txt = $.trim( data.rawArray[ i ] );
+							txt = wo.filter_ignoreCase ? txt.toLowerCase() : txt;
 							if ( c.sortLocaleCompare ) {
 								txt = ts.replaceAccents( txt );
 							}
@@ -1419,8 +1420,8 @@
 									if ( isNaN( res[0] ) ) {
 										$.each( c.headerContent, function( i, txt ) {
 											// multiple matches are possible
-											if ( txt.toLowerCase().indexOf( res[0] ) > -1 ) {
-												id = i;
+											if ( txt && txt.toLowerCase().indexOf( res[0] ) > -1 ) {
+												id = c.headerList[ i ].column;
 												filters[ id ] = res[1];
 											}
 										});
