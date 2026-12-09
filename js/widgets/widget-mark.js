@@ -71,8 +71,11 @@
 			var options = {},
 				wo = c.widgetOptions,
 				regex = ts.mark.regex,
-				$rows = c.$table
-					.find( 'tbody tr' )
+				// only this table's rows (not rows of tables nested in cells); include child rows only
+				// when the filter searches them
+				$rows = c.$tbodies
+					.children( 'tr' )
+					.not( wo.filter_childRows ? '' : '.' + c.cssChildRow )
 					.unmark()
 					.not( '.' + ( c.widgetOptions.filter_filteredRow || 'filtered' ) );
 			filters = filters || $.tablesorter.getFilters( c.$table );
